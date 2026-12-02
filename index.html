@@ -9,11 +9,14 @@
     content="With the blessings of Allah, we joyfully invite you to the Nikkah of Muhammad Ajmal &amp; Fida Fathima on January 11 at 11:00 AM at Puzhayoram Auditorium, Thiruvallur." />
 
   <!-- Open Graph (WhatsApp, Instagram, Facebook) -->
+  <link rel="canonical" href="https://ajmal-fida.vercel.app/" />
+  <meta property="og:url" content="https://ajmal-fida.vercel.app/" />
   <meta property="og:title" content="Muhammad Ajmal &amp; Fida Fathima — Nikkah Invitation" />
   <meta property="og:description"
     content="We joyfully invite you to our Nikkah on January 11 at Puzhayoram Auditorium, Thiruvallur." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="og-image.jpg" />
+  <meta property="og:image" content="https://ajmal-fida.vercel.app/og.jpg" />
+  <meta property="og:image:secure_url" content="https://ajmal-fida.vercel.app/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -23,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Muhammad Ajmal &amp; Fida Fathima — Nikkah Invitation" />
   <meta name="twitter:description" content="Nikkah Invitation • January 11 • Puzhayoram Auditorium, Thiruvallur" />
-  <meta name="twitter:image" content="og-image.jpg" />
+  <meta name="twitter:image" content="https://ajmal-fida.vercel.app/og.jpg" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -109,13 +112,14 @@
     <a href="#couple"    class="side-nav__dot" data-label="Couple"></a>
     <a href="#events"    class="side-nav__dot" data-label="Events"></a>
     <a href="#love-story" class="side-nav__dot" data-label="Our Story"></a>
+    <a href="#gallery"    class="side-nav__dot" data-label="Gallery"></a>
   </nav>
 
   <!-- ===================== HERO / REVEAL ===================== -->
   <section id="hero" class="hero is-open">
 
     <div class="hero__backdrop">
-      <img src="assets/images/hero-bg.png" alt="" class="hero__bg-photo" />
+      <img src="hero.jpeg" alt="Muhammad Ajmal and Fida Fathima" class="hero__bg-photo" />
       <div class="hero__gradient"></div>
     </div>
 
@@ -315,7 +319,7 @@
           <div class="corner-ornament tr"></div>
           <div class="corner-ornament bl"></div>
           <div class="corner-ornament br"></div>
-          <img src="assets/images/couple.png" alt="Muhammad Ajmal and Fida Fathima" loading="lazy" />
+          <img src="hero.jpeg" alt="Muhammad Ajmal and Fida Fathima" loading="lazy" />
         </div>
         <p class="couple-photo-caption">Ajmal &amp; Fida</p>
       </div>
@@ -484,6 +488,71 @@
       </div>
     </div>
   </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery">
+    <div class="gallery-content">
+      <span class="section-eyebrow" data-aos="fade-up">Keepsake Moments</span>
+      <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Save the Date Gallery</h2>
+
+      <div class="ornament-divider" data-aos="fade-in" data-aos-delay="200">
+        <span class="ornament-line"></span>
+        <span class="ornament-flower">✿</span>
+        <span class="ornament-line right"></span>
+      </div>
+
+      <div class="gallery-showcase">
+        <div class="gallery-spotlight" data-aos="fade-up" data-aos-delay="150">
+          <button type="button" class="gallery-spotlight__frame" id="gallerySpotlightBtn"
+            aria-label="Enlarge selected keepsake card">
+            <img id="gallerySpotlightImg" src="image.png" alt="Save the Date — Ajmal and Fida" />
+            <span class="gallery-spotlight__zoom" aria-hidden="true">
+              <i class="fas fa-expand"></i>
+              <span>View Full</span>
+            </span>
+          </button>
+
+          <div class="gallery-spotlight__meta">
+            <span class="gallery-spotlight__edition" id="gallerySpotlightEdition">Edition I · 1 / 4</span>
+            <h3 class="gallery-spotlight__title" id="gallerySpotlightTitle">Save the Date</h3>
+            <p class="gallery-spotlight__note" id="gallerySpotlightNote">11 · January · 2027 — A playful keepsake marking our forever.</p>
+
+            <div class="gallery-spotlight__controls">
+              <button type="button" class="gallery-spotlight__arrow" id="galleryPrevBtn" aria-label="Previous keepsake">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+              </button>
+              <div class="gallery-spotlight__dots" id="gallerySpotlightDots" role="tablist" aria-label="Select keepsake edition">
+                <button type="button" class="is-active" data-index="0" aria-label="Edition 1: Save the Date"></button>
+                <button type="button" data-index="1" aria-label="Edition 2: Counting the Days"></button>
+                <button type="button" data-index="2" aria-label="Edition 3: Two Hearts"></button>
+                <button type="button" data-index="3" aria-label="Edition 4: Join the Nikkah"></button>
+              </div>
+              <button type="button" class="gallery-spotlight__arrow" id="galleryNextBtn" aria-label="Next keepsake">
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Lightbox -->
+  <div id="galleryLightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Gallery preview" hidden>
+    <button type="button" class="gallery-lightbox__close" aria-label="Close preview">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--prev" aria-label="Previous image">
+      <i class="fas fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <figure class="gallery-lightbox__figure">
+      <img id="galleryLightboxImg" src="" alt="" />
+      <figcaption id="galleryLightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--next" aria-label="Next image">
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
 
   <!-- ===== FOOTER ===== -->
   <footer>

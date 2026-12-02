@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMusicToggle();
   initSideNav();
   initHeroParallax();
+  initGalleryLightbox();
 });
 
 /* ---- Preloader ---- */
@@ -249,5 +250,127 @@ function initGate() {
       e.preventDefault();
       openGate();
     }
+  });
+}
+
+/* ---- Gallery Spotlight + Lightbox ---- */
+function initGalleryLightbox() {
+  const GALLERY_ITEMS = [
+    {
+      src: 'image.png',
+      alt: 'Save the Date — Ajmal and Fida',
+      edition: 'Edition I · 1 / 4',
+      title: 'Save the Date',
+      note: '11 · January · 2027 — A playful keepsake marking our forever.'
+    },
+    {
+      src: 'assets/images/gallery-1.jpg',
+      alt: 'Counting the Days — Ajmal and Fida',
+      edition: 'Edition II · 2 / 4',
+      title: 'Counting the Days',
+      note: 'Hand in hand, hearts full of duas as January 11 draws near.'
+    },
+    {
+      src: 'assets/images/gallery-2.jpg',
+      alt: 'Two Hearts — Ajmal and Fida',
+      edition: 'Edition III · 3 / 4',
+      title: 'Two Hearts',
+      note: "Walking forward together under Allah's mercy and blessings."
+    },
+    {
+      src: 'assets/images/gallery-3.jpg',
+      alt: 'Join the Nikkah — Ajmal and Fida',
+      edition: 'Edition IV · 4 / 4',
+      title: 'Join the Nikkah',
+      note: "We can't wait to celebrate with you at Puzhayoram, Thiruvallur."
+    }
+  ];
+
+  const lightbox     = document.getElementById('galleryLightbox');
+  const lightboxImg  = document.getElementById('galleryLightboxImg');
+  const lightboxCap  = document.getElementById('galleryLightboxCaption');
+  const spotlightBtn = document.getElementById('gallerySpotlightBtn');
+  const spotlightImg = document.getElementById('gallerySpotlightImg');
+  const editionEl    = document.getElementById('gallerySpotlightEdition');
+  const titleEl      = document.getElementById('gallerySpotlightTitle');
+  const noteEl       = document.getElementById('gallerySpotlightNote');
+  const prevSpotBtn  = document.getElementById('galleryPrevBtn');
+  const nextSpotBtn  = document.getElementById('galleryNextBtn');
+  const dots         = Array.from(document.querySelectorAll('#gallerySpotlightDots button'));
+
+  if (!spotlightBtn || !spotlightImg) return;
+
+  let activeIndex = 0;
+
+  function selectCard(index, animate = true) {
+    activeIndex = (index + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+    const item = GALLERY_ITEMS[activeIndex];
+
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === activeIndex));
+
+    const applyContent = () => {
+      spotlightImg.src = item.src;
+      spotlightImg.alt = item.alt;
+      if (editionEl) editionEl.textContent = item.edition;
+      if (titleEl)   titleEl.textContent   = item.title;
+      if (noteEl)    noteEl.textContent    = item.note;
+      spotlightBtn.classList.remove('is-swapping');
+    };
+
+    if (animate) {
+      spotlightBtn.classList.add('is-swapping');
+      window.setTimeout(applyContent, 150);
+    } else {
+      applyContent();
+    }
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => selectCard(i, true));
+  });
+
+  if (prevSpotBtn) prevSpotBtn.addEventListener('click', () => selectCard(activeIndex - 1, true));
+  if (nextSpotBtn) nextSpotBtn.addEventListener('click', () => selectCard(activeIndex + 1, true));
+
+  if (!lightbox || !lightboxImg || !lightboxCap) return;
+
+  const closeBtn = lightbox.querySelector('.gallery-lightbox__close');
+  const prevBtn  = lightbox.querySelector('.gallery-lightbox__nav--prev');
+  const nextBtn  = lightbox.querySelector('.gallery-lightbox__nav--next');
+
+  function showLightbox(index) {
+    selectCard(index, false);
+    const item = GALLERY_ITEMS[activeIndex];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.alt;
+    lightboxCap.textContent = `${item.title} · ${item.edition}`;
+  }
+
+  function openLightbox(index) {
+    showLightbox(index);
+    lightbox.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  }
+
+  spotlightBtn.addEventListener('click', () => openLightbox(activeIndex));
+
+  if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+  if (prevBtn)  prevBtn.addEventListener('click', () => showLightbox(activeIndex - 1));
+  if (nextBtn)  nextBtn.addEventListener('click', () => showLightbox(activeIndex + 1));
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.hasAttribute('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showLightbox(activeIndex - 1);
+    if (e.key === 'ArrowRight') showLightbox(activeIndex + 1);
   });
 }
