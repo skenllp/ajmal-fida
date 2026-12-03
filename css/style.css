@@ -755,8 +755,8 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 
 .couple-photo-frame--single {
-  max-width: 640px;
-  width: min(92vw, 640px);
+  max-width: 380px;
+  width: min(84vw, 380px);
   border-radius: 22px;
   box-shadow: 0 32px 80px rgba(0,0,0,0.38);
   overflow: hidden;
@@ -779,7 +779,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .couple-photo-frame--single img {
   width: 100%; height: auto; display: block;
   border-radius: 22px;
-  object-fit: cover;
+  aspect-ratio: 4/5; object-fit: cover;
+  object-position: center 82%;
   filter: sepia(6%) saturate(98%) brightness(1.03);
 }
 

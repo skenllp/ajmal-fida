@@ -12,7 +12,7 @@
   }
 
   .couple-photo-frame--single {
-    max-width: 540px;
+    max-width: 320px;
   }
 
   .events-grid {
@@ -119,7 +119,7 @@
 
   .event-card  { padding: 36px 20px; }
 
-  .couple-photo-frame--single { max-width: 100%; width: 100%; }
+  .couple-photo-frame--single { max-width: 280px; }
 
   footer { padding: 60px 16px 32px; }
 
